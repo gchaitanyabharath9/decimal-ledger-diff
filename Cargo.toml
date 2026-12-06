@@ -1,0 +1,11 @@
+[package]
+name = "decimal-ledger-diff"
+version = "0.1.0"
+edition = "2021"
+authors = ["Chaitanya Bharath Gopu"]
+license = "Apache-2.0"
+description = "Zero-drift financial ledger diff primitive"
+repository = "https://github.com/gchaitanyabharath9/decimal-ledger-diff"
+homepage = "https://omnigcloud.com"
+keywords = ["finops", "ledger", "decimal", "accounting", "rust"]
+categories = ["finance"]
