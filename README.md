@@ -1,39 +1,42 @@
-# `decimal-ledger-diff` — Zero-Drift Financial Ledger Diff
+# decimal-ledger-diff
 
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Rust](https://img.shields.io/badge/Rust-1.83%2B-orange.svg)](https://www.rust-lang.org)
-[![Tests](https://img.shields.io/badge/Verified-19/19%20tests%20passed,%200.0000%20rust_decimal%20drift-brightgreen.svg)](#verified-benchmarks)
+Compare two ledgers (CSV) keyed by id, using base-10 [`rust_decimal`](https://crates.io/crates/rust_decimal) amounts instead of binary floating point.
 
-Eliminates f64 floating-point drift in multi-source Stripe/ERP reconciliation.
+The report is sorted by id, so neither it nor its SHA-256 fingerprint depends on row order. Duplicate ids are reported, never silently summed. Unparseable amounts are an error, never a silent zero.
 
-## Architecture
-
-```mermaid
-flowchart LR
-  A[Client / Agent] --> B["decimal-ledger-diff (Pure Rust)"]
-  B --> C{Deterministic Policy & Math}
-  C -->|Pass| D[Local Ollama / Target]
-  C -->|Block / Scrub| E[Tamper-Evident Audit Log]
-```
-
-## Verified Benchmarks
-
-| Metric | `decimal-ledger-diff` (Pure Rust) | Python / Node Baseline |
-| :--- | :---: | :---: |
-| **Observed Latency** | **< 1 ms** | ~42 ms |
-| **Memory Footprint** | **~5 MB** | ~480 MB |
-| **Verification Actuals** | **19/19 tests passed, 0.0000 rust_decimal drift** | — |
-
-## 10-Second Quickstart
+## Use
 
 ```bash
-cargo add decimal-ledger-diff
-cargo test
+cargo build --release
+./target/release/decimal-ledger-diff samples/left.csv samples/right.csv --tolerance 0.00
 ```
 
-## Ecosystem & Enterprise Upgrade
-- **Hugging Face Models & Parquet Evals:** [huggingface.co/omnigcloud](https://huggingface.co/omnigcloud)
-- **Enterprise Pro (Ed25519 `.lic`, Multi-Tenancy, Harbor Distroless):** [https://omnigcloud.com](https://omnigcloud.com) · Pilot/Enterprise Licensing: `sales@omnigcloud.com`
+```json
+{"report":{"duplicate_ids_left":[],"duplicate_ids_right":[],"matched":2,
+ "mismatched":[{"delta":"0.01","id":"inv-003","left":"-45.00","right":"-45.01"}],
+ "only_left":["inv-004"],"only_right":["inv-005"]},"sha256":"005b0265…"}
+```
 
----
-**Author & Creator:** Chaitanya Bharath Gopu (IEEE Senior Member) · [omnigcloud.com](https://omnigcloud.com)
+Options: `--id-col`, `--amount-col`, `--tolerance` (absolute, inclusive). Exit codes: `0` clean, `1` differences, `64` error. Amounts accept `$`/`€`/`£`, thousands separators, a leading sign, and accounting-style `(45.00)` negatives. Scale is ignored for equality (`1.0 == 1.000`).
+
+## Why Decimal
+
+```text
+f64:     0.1 + 0.2 == 0.3  -> false
+f64:     ten additions of 0.1 -> 0.9999999999999999
+Decimal: both exact
+```
+
+`cargo run --release --example bench` (i9-13950HX, rustc 1.97.1): adding one cent 1,000,000 times gives `10000.0000001719` in `f64` (error +1.7e-7) and exactly `10000.00` in `Decimal`. Diff throughput with 1% mismatches and shuffled input: 10k rows 4.2 ms, 100k rows 42.8 ms, 1M rows 488 ms (includes building the id index).
+
+## Tests
+
+`cargo test`: 9 tests covering f64 drift vs Decimal, money parsing, garbage rejection, scale-insensitive equality, all difference kinds, tolerance bounds, duplicate handling, order independence of report and fingerprint, and the bundled sample files.
+
+## Limits
+
+Decimal removes *binary representation* error only. You still have to agree on currency, scale, rounding mode, date normalisation and id canonicalisation upstream. This tool compares amounts per id; it does not do many-to-one or fuzzy matching, FX conversion, or any compliance reporting. Integer minor units (cents in an `i64`) are an equally exact alternative when a single currency scale is guaranteed.
+
+## License
+
+Apache-2.0. © Chaitanya Bharath Gopu.
