@@ -27,7 +27,7 @@ f64:     ten additions of 0.1 -> 0.9999999999999999
 Decimal: both exact
 ```
 
-`cargo run --release --example bench` (i9-13950HX, rustc 1.97.1): adding one cent 1,000,000 times gives `10000.0000001719` in `f64` (error +1.7e-7) and exactly `10000.00` in `Decimal`. Diff throughput with 1% mismatches and shuffled input: 10k rows 4.2 ms, 100k rows 42.8 ms, 1M rows 488 ms (includes building the id index).
+`cargo run --release --example bench` (i9-13950HX, rustc 1.97.1): adding one cent 1,000,000 times gives `10000.0000001719` in `f64` (error +1.7e-7) and exactly `10000.00` in `Decimal`. Diff throughput with 1% mismatches and shuffled input: 10k rows about 3.6 ms, 100k rows about 45 ms, 1M rows about 512 ms (includes building the id index; medians, which vary run to run on a shared machine).
 
 ### Compared with a Python baseline
 
