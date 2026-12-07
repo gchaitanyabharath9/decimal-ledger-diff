@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! `decimal-ledger-diff`: compare two ledgers keyed by id using base-10 `Decimal` amounts.
 //!
 //! Output is sorted by id, so the report (and its SHA-256 fingerprint) does not depend on

@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 use decimal_ledger_diff::{diff, read_csv};
 use rust_decimal::Decimal;
 use std::process::ExitCode;

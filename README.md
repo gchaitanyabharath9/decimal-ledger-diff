@@ -29,13 +29,26 @@ Decimal: both exact
 
 `cargo run --release --example bench` (i9-13950HX, rustc 1.97.1): adding one cent 1,000,000 times gives `10000.0000001719` in `f64` (error +1.7e-7) and exactly `10000.00` in `Decimal`. Diff throughput with 1% mismatches and shuffled input: 10k rows 4.2 ms, 100k rows 42.8 ms, 1M rows 488 ms (includes building the id index).
 
+### Compared with a Python baseline
+
+`bench/ledger_diff.py` is an idiomatic baseline (`csv.DictReader`, a dict index, `decimal.Decimal`, SHA-256 of the report). `bench/run.py` generates the CSVs (right side reversed, 1% of rows differ by one cent) and measures end-to-end wall time and peak RSS, CSV in to report out, median of 5 runs, Python 3.14:
+
+| rows | Rust time | Python time | ratio | Rust peak RSS | Python peak RSS |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 100,000 | 98 ms | 332 ms | 3.4x | 33 MB | 71 MB |
+| 1,000,000 | 917 ms | 4,797 ms | 5.2x | 285 MB | 517 MB |
+
+Reproduce: `cargo build --release && python bench/run.py 1000000 5` (needs `pip install psutil`).
+
+![End-to-end Rust vs Python](docs/img/post2-fig3-bench.png)
+
 ## Tests
 
 `cargo test`: 9 tests covering f64 drift vs Decimal, money parsing, garbage rejection, scale-insensitive equality, all difference kinds, tolerance bounds, duplicate handling, order independence of report and fingerprint, and the bundled sample files.
 
 ## Limits
 
-Decimal removes *binary representation* error only. You still have to agree on currency, scale, rounding mode, date normalisation and id canonicalisation upstream. This tool compares amounts per id; it does not do many-to-one or fuzzy matching, FX conversion, or any compliance reporting. Integer minor units (cents in an `i64`) are an equally exact alternative when a single currency scale is guaranteed.
+Decimal removes *binary representation* error only. You still have to agree on currency, scale, rounding mode, date normalisation and id canonicalisation upstream. This tool compares amounts per id; it does not do many-to-one or fuzzy matching, FX conversion, or any compliance reporting. Integer minor units (cents in an `i64`) are an equally exact alternative when a single currency scale is guaranteed. The crate has `#![forbid(unsafe_code)]` and 29 transitive dependencies.
 
 ## License
 
