@@ -1,5 +1,7 @@
 # decimal-ledger-diff
 
+[![ci](https://github.com/gchaitanyabharath9/decimal-ledger-diff/actions/workflows/ci.yml/badge.svg)](https://github.com/gchaitanyabharath9/decimal-ledger-diff/actions/workflows/ci.yml) [![crates.io](https://img.shields.io/crates/v/decimal-ledger-diff.svg)](https://crates.io/crates/decimal-ledger-diff) [![license](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+
 Compare two ledgers (CSV) keyed by id, using base-10 [`rust_decimal`](https://crates.io/crates/rust_decimal) amounts instead of binary floating point.
 
 The report is sorted by id, so neither it nor its SHA-256 fingerprint depends on row order. Duplicate ids are reported, never silently summed. Unparseable amounts are an error, never a silent zero.
@@ -44,7 +46,7 @@ Reproduce: `cargo build --release && python bench/run.py 1000000 5` (needs `pip 
 
 ## Tests
 
-`cargo test`: 9 tests covering f64 drift vs Decimal, money parsing, garbage rejection, scale-insensitive equality, all difference kinds, tolerance bounds, duplicate handling, order independence of report and fingerprint, and the bundled sample files.
+`cargo test`: 10 tests covering f64 drift vs Decimal, money parsing, garbage rejection, scale-insensitive equality, all difference kinds, tolerance bounds, duplicate handling (flagged; the last row is used for the comparison), order independence of report and fingerprint, and the bundled sample files.
 
 ## Limits
 

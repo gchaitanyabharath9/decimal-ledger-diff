@@ -16,18 +16,40 @@ fn main() -> ExitCode {
             "--id-col" => id = a.next().unwrap_or_default(),
             "--amount-col" => amt = a.next().unwrap_or_default(),
             "--tolerance" => tol = a.next().unwrap_or_default(),
-            "-h" | "--help" => { println!("{USAGE}"); return ExitCode::SUCCESS; }
+            "-h" | "--help" => {
+                println!("{USAGE}");
+                return ExitCode::SUCCESS;
+            }
             _ => pos.push(x),
         }
     }
-    if pos.len() != 2 { eprintln!("{USAGE}"); return ExitCode::from(64); }
-    let tol = match Decimal::from_str(&tol) { Ok(t) if !t.is_sign_negative() => t, _ => { eprintln!("invalid --tolerance"); return ExitCode::from(64) } };
+    if pos.len() != 2 {
+        eprintln!("{USAGE}");
+        return ExitCode::from(64);
+    }
+    let tol = match Decimal::from_str(&tol) {
+        Ok(t) if !t.is_sign_negative() => t,
+        _ => {
+            eprintln!("invalid --tolerance");
+            return ExitCode::from(64);
+        }
+    };
     let load = |p: &str| read_csv(p, &id, &amt);
     let (l, r) = match (load(&pos[0]), load(&pos[1])) {
         (Ok(l), Ok(r)) => (l, r),
-        (Err(e), _) | (_, Err(e)) => { eprintln!("{e}"); return ExitCode::from(64) }
+        (Err(e), _) | (_, Err(e)) => {
+            eprintln!("{e}");
+            return ExitCode::from(64);
+        }
     };
     let rep = diff(&l, &r, tol);
-    println!("{}", serde_json::json!({ "report": rep, "sha256": rep.fingerprint() }));
-    if rep.is_clean() { ExitCode::SUCCESS } else { ExitCode::from(1) }
+    println!(
+        "{}",
+        serde_json::json!({ "report": rep, "sha256": rep.fingerprint() })
+    );
+    if rep.is_clean() {
+        ExitCode::SUCCESS
+    } else {
+        ExitCode::from(1)
+    }
 }

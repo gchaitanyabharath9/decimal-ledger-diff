@@ -2,6 +2,7 @@
 name = "decimal-ledger-diff"
 version = "0.2.0"
 edition = "2021"
+rust-version = "1.85"
 authors = ["Chaitanya Bharath Gopu"]
 license = "Apache-2.0"
 description = "Order-independent ledger diff over base-10 Decimal amounts, with a SHA-256 fingerprint of the result."
