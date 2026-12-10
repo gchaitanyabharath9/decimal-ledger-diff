@@ -1,0 +1,38 @@
+CPU: 13th Gen Intel(R) Core(TM) i9-13950HX
+OS: Microsoft Windows 11 Pro 10.0.26300
+Toolchain: rustc 1.97.1, Python 3.14.11
+Date: 2026-12-10
+Note: one machine, shared with other running processes (Windows reported CPU load of 54-66% from other programs while these ran), so run-to-run spread is large; medians are reported in the README.
+Commands: cargo run --release --example bench (5 runs); python bench/run.py 100000 5 and python bench/run.py 1000000 5 (run.py from this repo, run from a copy whose target/release holds the release binary built from this commit)
+
+### Rust example run 1: cargo run --release --example bench
+sum of 1000000 x 0.01: f64 = 10000.0000001719 (error +1.719e-7), Decimal = 10000.00
+diff     10000 rows:     10.0 ms (100 mismatches)
+diff    100000 rows:    152.0 ms (1000 mismatches)
+diff   1000000 rows:   1347.9 ms (10000 mismatches)
+### Rust example run 2: cargo run --release --example bench
+sum of 1000000 x 0.01: f64 = 10000.0000001719 (error +1.719e-7), Decimal = 10000.00
+diff     10000 rows:      5.9 ms (100 mismatches)
+diff    100000 rows:     65.4 ms (1000 mismatches)
+diff   1000000 rows:   1014.2 ms (10000 mismatches)
+### Rust example run 3: cargo run --release --example bench
+sum of 1000000 x 0.01: f64 = 10000.0000001719 (error +1.719e-7), Decimal = 10000.00
+diff     10000 rows:     11.5 ms (100 mismatches)
+diff    100000 rows:    179.3 ms (1000 mismatches)
+diff   1000000 rows:    960.0 ms (10000 mismatches)
+### Rust example run 4: cargo run --release --example bench
+sum of 1000000 x 0.01: f64 = 10000.0000001719 (error +1.719e-7), Decimal = 10000.00
+diff     10000 rows:      5.2 ms (100 mismatches)
+diff    100000 rows:     65.3 ms (1000 mismatches)
+diff   1000000 rows:    861.0 ms (10000 mismatches)
+### Rust example run 5: cargo run --release --example bench
+sum of 1000000 x 0.01: f64 = 10000.0000001719 (error +1.719e-7), Decimal = 10000.00
+diff     10000 rows:      6.6 ms (100 mismatches)
+diff    100000 rows:     84.0 ms (1000 mismatches)
+diff   1000000 rows:    669.3 ms (10000 mismatches)
+### python bench/run.py 100000 5
+rust   rows=  100,000  wall median     180.4 ms   peak RSS median     33.1 MB
+python rows=  100,000  wall median     596.6 ms   peak RSS median     71.7 MB
+### python bench/run.py 1000000 5
+rust   rows=1,000,000  wall median    1684.5 ms   peak RSS median    285.2 MB
+python rows=1,000,000  wall median    6393.0 ms   peak RSS median    517.6 MB
