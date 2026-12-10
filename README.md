@@ -1,6 +1,8 @@
 # decimal-ledger-diff
 
 [![ci](https://github.com/gchaitanyabharath9/decimal-ledger-diff/actions/workflows/ci.yml/badge.svg)](https://github.com/gchaitanyabharath9/decimal-ledger-diff/actions/workflows/ci.yml) [![crates.io](https://img.shields.io/crates/v/decimal-ledger-diff.svg)](https://crates.io/crates/decimal-ledger-diff) [![license](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![docs.rs](https://docs.rs/decimal-ledger-diff/badge.svg)](https://docs.rs/decimal-ledger-diff)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/gchaitanyabharath9/decimal-ledger-diff/badge)](https://securityscorecards.dev/viewer/?uri=github.com/gchaitanyabharath9/decimal-ledger-diff)
 
 Compare two ledgers (CSV) keyed by id, using base-10 [`rust_decimal`](https://crates.io/crates/rust_decimal) amounts instead of binary floating point.
 
