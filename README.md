@@ -29,18 +29,20 @@ f64:     ten additions of 0.1 -> 0.9999999999999999
 Decimal: both exact
 ```
 
-`cargo run --release --example bench` (i9-13950HX, rustc 1.97.1): adding one cent 1,000,000 times gives `10000.0000001719` in `f64` (error +1.7e-7) and exactly `10000.00` in `Decimal`. Diff throughput with 1% mismatches and shuffled input: 10k rows about 3.6 ms, 100k rows about 45 ms, 1M rows about 512 ms (includes building the id index; medians, which vary run to run on a shared machine).
+`cargo run --release --example bench`, on one machine (Intel i9-13950HX, Windows 11), rustc 1.97.1: adding one cent 1,000,000 times gives `10000.0000001719` in `f64` (error +1.7e-7) and exactly `10000.00` in `Decimal`. Diff throughput with 1% mismatches and shuffled input, median of 5 runs (min to max in brackets): 10k rows about 6.1 ms (5.8 to 6.5), 100k rows about 89 ms (80 to 99), 1M rows about 991 ms (904 to 1,061). This includes building the id index. Measured 2026-12-10; raw output in [`upgrade-evidence/bench.txt`](upgrade-evidence/bench.txt).
 
 ### Compared with a Python baseline
 
-`bench/ledger_diff.py` is an idiomatic baseline (`csv.DictReader`, a dict index, `decimal.Decimal`, SHA-256 of the report). `bench/run.py` generates the CSVs (right side reversed, 1% of rows differ by one cent) and measures end-to-end wall time and peak RSS, CSV in to report out, median of 5 runs, Python 3.14:
+`bench/ledger_diff.py` is an idiomatic baseline (`csv.DictReader`, a dict index, `decimal.Decimal`, SHA-256 of the report). `bench/run.py` generates the CSVs (right side reversed, 1% of rows differ by one cent) and measures end-to-end wall time and peak RSS, CSV in to report out, median of 5 runs, Python 3.14.11, on one machine (Intel i9-13950HX, Windows 11), measured 2026-12-10. Each row is the median of 5 invocations of `run.py` (min to max in brackets):
 
 | rows | Rust time | Python time | ratio | Rust peak RSS | Python peak RSS |
 | ---: | ---: | ---: | ---: | ---: | ---: |
-| 100,000 | 98 ms | 332 ms | 3.4x | 33 MB | 71 MB |
-| 1,000,000 | 917 ms | 4,797 ms | 5.2x | 285 MB | 517 MB |
+| 100,000 | 187 ms (176 to 194) | 712 ms (656 to 730) | 3.8x | 32 MB | 70 MB |
+| 1,000,000 | 1,051 ms (1,006 to 1,065) | 4,146 ms (4,064 to 4,227) | 3.9x | 285 MB | 516 MB |
 
 Reproduce: `cargo build --release && python bench/run.py 1000000 5` (needs `pip install psutil`).
+
+The chart below is from an earlier run (3.4x and 5.2x) and was not regenerated.
 
 ![End-to-end Rust vs Python](docs/img/post2-fig3-bench.png)
 
