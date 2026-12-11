@@ -7,6 +7,8 @@ authors = ["Chaitanya Bharath Gopu"]
 license = "Apache-2.0"
 description = "Order-independent ledger diff over base-10 Decimal amounts, with a SHA-256 fingerprint of the result."
 repository = "https://github.com/gchaitanyabharath9/decimal-ledger-diff"
+homepage = "https://github.com/gchaitanyabharath9/decimal-ledger-diff"
+documentation = "https://docs.rs/decimal-ledger-diff"
 keywords = ["ledger", "decimal", "reconciliation", "finops", "rust"]
 categories = ["command-line-utilities", "finance"]
 

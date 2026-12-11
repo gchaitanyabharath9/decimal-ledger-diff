@@ -8,6 +8,13 @@ Compare two ledgers (CSV) keyed by id, using base-10 [`rust_decimal`](https://cr
 
 The report is sorted by id, so neither it nor its SHA-256 fingerprint depends on row order. Duplicate ids are reported, never silently summed. Unparseable amounts are an error, never a silent zero.
 
+## Install
+
+```bash
+cargo install --locked decimal-ledger-diff   # the CLI
+cargo add decimal-ledger-diff                # the library
+```
+
 ## Use
 
 ```bash

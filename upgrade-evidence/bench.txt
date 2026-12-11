@@ -2,7 +2,7 @@ CPU: 13th Gen Intel(R) Core(TM) i9-13950HX
 OS: Microsoft Windows 11 Pro 10.0.26300
 Toolchain: rustc 1.97.1, Python 3.14.11
 Date: 2026-12-10
-Note: quiet machine after restart; background: quant-execution-gateway ~2%. Windows CPU load (Win32_Processor.LoadPercentage, 4 samples 1 s apart) before each series: Rust example 4,7,4,12 %; run.py 100000 10,13,17,7 %; run.py 1000000 4,5,1,8 %. Release binaries were built before any series. Medians are reported in the README; for run.py, each invocation prints the median of its 5 runs and the README gives the median of the 5 invocations.
+Note: quiet machine after restart; background: one long-running local service ~2%. Windows CPU load (Win32_Processor.LoadPercentage, 4 samples 1 s apart) before each series: Rust example 4,7,4,12 %; run.py 100000 10,13,17,7 %; run.py 1000000 4,5,1,8 %. Release binaries were built before any series. Medians are reported in the README; for run.py, each invocation prints the median of its 5 runs and the README gives the median of the 5 invocations.
 Commands: cargo run --release --example bench (5 runs); python bench/run.py 100000 5 and python bench/run.py 1000000 5 (5 invocations each; run.py from this repo, run from a copy whose target/release holds the release binary built from this commit; C:/Python314/python.exe)
 
 ### Rust example run 1: cargo run --release --example bench
