@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-## 0.2.1 - 2026-12-16
+## 0.2.1 - 2026-12-18
 No change to how ledgers are compared or reported. The source changes are formatting and one documentation correction.
 - Formatting (`cargo fmt`) and a lint-clean build (`clippy -D warnings`); CI now checks fmt, clippy, an MSRV build and `cargo audit`.
 - Declared `rust-version = "1.85"`; `homepage` and `documentation` links added to the package metadata.
