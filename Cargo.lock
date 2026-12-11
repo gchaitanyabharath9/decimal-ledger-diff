@@ -113,7 +113,7 @@ dependencies = [
 
 [[package]]
 name = "decimal-ledger-diff"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "csv",
  "rust_decimal",
