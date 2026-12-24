@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- CI: CodeQL analysis of the Rust code on pull requests, pushes to main and weekly.
 
 ## 0.2.1 - 2026-12-18
 No change to how ledgers are compared or reported. The source changes are formatting and one documentation correction.
