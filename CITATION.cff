@@ -3,7 +3,7 @@ message: "If you use this software, please cite it as below."
 type: software
 title: "decimal-ledger-diff"
 abstract: "Decimal ledger diff primitive in Rust that avoids f64 rounding errors."
-version: "0.2.0"
+version: "0.2.1"
 license: Apache-2.0
 repository-code: "https://github.com/gchaitanyabharath9/decimal-ledger-diff"
 authors:
