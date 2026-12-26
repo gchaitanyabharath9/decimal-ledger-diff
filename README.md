@@ -28,7 +28,7 @@ cargo build --release
  "only_left":["inv-004"],"only_right":["inv-005"]},"sha256":"005b0265…"}
 ```
 
-Options: `--id-col`, `--amount-col`, `--tolerance` (absolute, inclusive). Exit codes: `0` clean, `1` differences, `64` error. Amounts accept `$`/`€`/`£`, thousands separators, a leading sign, and accounting-style `(45.00)` negatives. Scale is ignored for equality (`1.0 == 1.000`).
+Options: `--id-col`, `--amount-col`, `--tolerance` (absolute, inclusive). Exit codes: `0` clean, `1` differences, `64` error. Amounts accept `$`/`€`/`£`, thousands separators, a leading sign, and accounting-style `(45.00)` negatives. Scale is ignored for equality (`1.0 == 1.000`). `--version` (`-V`) prints the version and exits.
 
 ## Why Decimal
 

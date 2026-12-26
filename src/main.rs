@@ -5,6 +5,7 @@ use std::process::ExitCode;
 use std::str::FromStr;
 
 const USAGE: &str = "usage: decimal-ledger-diff <left.csv> <right.csv> [--id-col id] [--amount-col amount] [--tolerance 0.00]\n\
+-V, --version   print the version and exit.\n\
 Prints a JSON report plus its SHA-256 fingerprint. Exit codes: 0 clean, 1 differences, 64 error.";
 
 fn main() -> ExitCode {
@@ -16,6 +17,10 @@ fn main() -> ExitCode {
             "--id-col" => id = a.next().unwrap_or_default(),
             "--amount-col" => amt = a.next().unwrap_or_default(),
             "--tolerance" => tol = a.next().unwrap_or_default(),
+            "-V" | "--version" => {
+                println!("decimal-ledger-diff {}", env!("CARGO_PKG_VERSION"));
+                return ExitCode::SUCCESS;
+            }
             "-h" | "--help" => {
                 println!("{USAGE}");
                 return ExitCode::SUCCESS;
