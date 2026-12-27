@@ -57,7 +57,7 @@ The chart below is from an earlier run (3.4x and 5.2x) and was not regenerated.
 
 ## Tests
 
-`cargo test`: 10 tests covering f64 drift vs Decimal, money parsing, garbage rejection, scale-insensitive equality, all difference kinds, tolerance bounds, duplicate handling (flagged; the last row is used for the comparison), order independence of report and fingerprint, and the bundled sample files.
+`cargo test`: 11 tests covering `--version`, f64 drift vs Decimal, money parsing, garbage rejection, scale-insensitive equality, all difference kinds, tolerance bounds, duplicate handling (flagged; the last row is used for the comparison), order independence of report and fingerprint, and the bundled sample files.
 
 ## Limits
 
