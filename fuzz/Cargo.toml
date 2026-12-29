@@ -1,0 +1,31 @@
+[package]
+name = "decimal-ledger-diff-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4.13"
+decimal-ledger-diff = { path = ".." }
+rust_decimal = "1.36"
+
+# Not part of the parent package or its workspace.
+[workspace]
+members = ["."]
+
+[[bin]]
+name = "amount"
+path = "fuzz_targets/amount.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "diff"
+path = "fuzz_targets/diff.rs"
+test = false
+doc = false
+bench = false
