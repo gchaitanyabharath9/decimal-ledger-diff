@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Security scan, 2026-12-29 (not released)
+
+- fix(security): address the 2026-12-28 scan findings (#21)
+- chore(deps): bump the github_actions group with 4 updates (#22)
+
+
 ## 0.3.0 - 2026-12-27
 - `--version` (`-V`) prints `decimal-ledger-diff <version>` and exits 0 without reading any files.
 - CI: CodeQL analysis of the Rust code on pull requests, pushes to main and weekly.
