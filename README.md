@@ -63,6 +63,10 @@ The chart below is from an earlier run (3.4x and 5.2x) and was not regenerated.
 
 Decimal removes *binary representation* error only. You still have to agree on currency, scale, rounding mode, date normalisation and id canonicalisation upstream. This tool compares amounts per id; it does not do many-to-one or fuzzy matching, FX conversion, or any compliance reporting. Integer minor units (cents in an `i64`) are an equally exact alternative when a single currency scale is guaranteed. The crate has `#![forbid(unsafe_code)]` and 29 transitive dependencies.
 
+## Security
+
+Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md), which also records the latest security scan and its known open items.
+
 ## Author
 
 Chaitanya Bharath Gopu ([ORCID 0009-0004-2511-3850](https://orcid.org/0009-0004-2511-3850)). To cite this tool, use [CITATION.cff](CITATION.cff).
